@@ -2,24 +2,26 @@ We provide a Python based frontend to Firefly that will process your data and cr
 
 If you do not have Python already installed, please do so. We recommend installing [Anaconda](https://www.anaconda.com/download/) Python version 3.x .
 
-Within the data directory, there are two python scripts (dataParser.py, snapshot_utils.py) and a few example iPython notebooks. 
+## Python frontend 
 
-## dataParser.py 
-
-This contains the `Options`,`ParticleGroup`,`Reader`, and `FIREreader` classes that do all the heavy lifting.  There are many options that you can set.  Perhaps the best way to view all of the available options is to print the docstring : 
+The [frontend](https://github.com/agurvich/firefly_api) contains the `Options`,`ParticleGroup`,`Reader`, and `FIREreader` classes that do all the heavy lifting.  There are many options that you can set.  Perhaps the best way to view all of the available options is to print the docstring : 
 
 ```
 $ python
->>> from dataParser import Options,ParticleGroup,Reader,FIREreader
+>>> from firefly_api.options import Options
+>>> from firefly_api.reader import Reader
+>>> from firefly_api.particlegroup import ParticleGroup
+>>> from firefly_api.FIREreader import FIREreader
 >>> print(Options.__doc__)
->>> print(ParticleGroup.__doc__)
 >>> print(Reader.__doc__)
+>>> print(ParticleGroup.__doc__)
 >>> print(FIREreader.__doc__)
 
 ```
 
 In practice, you should not edit this python code directly.  Instead you can import this into an iPython notebook (or a stand-alone Python code), and set the options in the notebook or create your own `___reader` class inspired by `FIREreader`.
 
+## Using FIREreader to open Gizmo datasets
 In general, the `FIREreader` class will do the following:
 
 * Read in the hdf5 files within the FIREreader.directory and FIREreader.snapnum location into a python dictionary to be converted with .json format for Firefly.
@@ -33,7 +35,7 @@ In general, the `FIREreader` class will do the following:
 * Create a final .json file called startup.json within the data directory that points to the FIREreader.dataDir (used by Firefly at startup, though not technically required for Firefly to run).
 
 
-## Using dataParser.py
+## Using the python frontend
 
 We provide a number of example iPython notebooks in the data directory that show how to use the FIREreader.py code to convert your data.  The [simplest example](https://github.com/ageller/Firefly/blob/master/data/customReader.ipynb) shows how one can load arbitrary arrays into Firefly using a cube of points as an example. We also show how one can customize the view settings with [an options instance](https://github.com/ageller/Firefly/blob/master/data/customOptions.ipynb).
 
